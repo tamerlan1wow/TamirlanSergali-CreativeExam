@@ -1,0 +1,44 @@
+@startuml
+class Payment {
+  - id: string
+  - amount: number
+  - method: string
+  - status: string
+  - paymentDate: string
+}
+
+interface PaymentRepository {
+  + create(payment)
+  + findById(id)
+  + findAll()
+  + update(id, payment)
+  + delete(id)
+}
+
+class PostgresPaymentRepository
+class MongoPaymentRepository
+
+PaymentRepository <|.. PostgresPaymentRepository
+PaymentRepository <|.. MongoPaymentRepository
+
+class Backend {
+  - repository: PaymentRepository
+  + GET /payments
+  + GET /payments/:id
+  + POST /payments
+  + PUT /payments/:id
+  + DELETE /payments/:id
+}
+
+class Frontend {
+  + displayTable()
+  + handleForm()
+  + editPayment()
+  + deletePayment()
+}
+
+PostgresPaymentRepository ..> Payment
+MongoPaymentRepository ..> Payment
+Backend ..> PaymentRepository
+Frontend ..> Backend
+@enduml

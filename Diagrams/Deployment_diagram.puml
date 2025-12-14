@@ -1,0 +1,32 @@
+@startuml
+!define RECTANGLE class
+!define DATABASE package
+
+title Deployment Diagram - Payment System
+
+node "Client Browser" as Client {
+    component "Frontend (HTML/CSS/JS/jQuery)" as FE
+}
+
+node "Web Server" as WebServer {
+    component "Node.js Backend (Express)" as BE
+    component "Payment Routes" as Routes
+}
+
+database "PostgreSQL Database" as Postgres
+database "MongoDB Database" as Mongo
+
+' Connections
+FE --> BE : HTTP Requests (REST API)
+BE --> Routes : Routes handle requests
+Routes --> Postgres : CRUD Operations
+Routes --> Mongo : CRUD Operations
+
+' Optional: show switching between DBs
+note right of Routes
+  PaymentRepository can use either
+  PostgreSQL or MongoDB without
+  changing business logic
+end note
+
+@enduml

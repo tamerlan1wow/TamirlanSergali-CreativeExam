@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Payments</h1>
+
+<form id="paymentForm">
+    <input type="number" id="amount" placeholder="Amount" required>
+    <input type="text" id="method" placeholder="Method" required>
+    <input type="text" id="status" placeholder="Status" required>
+    <button type="submit">Submit</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Amount</th>
+        <th>Method</th>
+        <th>Status</th>
+        <th>Payment Date</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody id="payments"></tbody>
+</table>
+
+<script src="app.js"></script>
+</body>
+</html>
